@@ -1,4 +1,4 @@
-﻿# Dokumentasi Eksperimen Clustering Ulasan Alfagift
+# Dokumentasi Eksperimen Clustering Ulasan Alfagift
 
 ## 1. Ringkasan
 
@@ -14,7 +14,6 @@ Eksperimen dijalankan pada 2.500 ulasan yang dipilih dari `output/data_clean.csv
 
 - Berkas utama: `output/data_clean.csv`.
 - Kolom teks yang dipakai: `text_final`, yaitu teks setelah preprocessing pada pipeline proyek.
-- Fallback jika berkas bersih tidak ada: `df_alfagift.csv`, kolom `content`.
 - Kolom `polarity` dipakai hanya untuk evaluasi eksternal. Label tersebut tidak dipakai untuk melatih representasi atau membentuk cluster.
 
 Pada eksekusi yang tercatat di notebook, distribusi `polarity` dalam sampel 2.500 ulasan adalah:
@@ -29,11 +28,11 @@ Label ini berasal dari pelabelan lexicon pada proyek dan bukan anotasi manual in
 
 ### Pembersihan di notebook eksperimen
 
-1. Teks kosong dihapus.
-2. Teks dikonversi menjadi huruf kecil dan spasi tepi dihapus.
-3. Duplikasi teks dibuang.
-4. Ulasan dengan kurang dari dua token dibuang.
-5. Jika jumlah data melebihi 2.500, diambil sampel acak tetap dengan `random_state=42`.
+1. Data bersih dibaca dari `output/data_clean.csv`, menggunakan kolom `text_final` dan `polarity`.
+2. Baris dengan teks atau polarity kosong dihapus.
+3. Teks dikonversi menjadi huruf kecil dan spasi tepi dihapus.
+4. Duplikasi teks dibuang.
+5. Diambil maksimal 2.500 ulasan secara acak dengan `random_state=42`.
 
 Semua metode menerima teks yang sama agar hasil perbandingan tidak dipengaruhi perbedaan sampel. Data `text_final` sudah melalui preprocessing yang dijelaskan dalam notebook ekstraksi proyek (termasuk normalisasi dan penghapusan stopword/stemming sesuai pipeline sebelumnya). Pada notebook clustering, tidak ada stemming atau normalisasi slang baru yang dijalankan.
 
